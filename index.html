@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Para mi Tatis ❤️</title>
+<meta name="description" content="Una carta, nuestra historia y todos los recuerdos. Para Tatiana, con todo mi amor." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#FBF5EE;
+    --cream-2:#F6E9DF;
+    --ink:#43232F;
+    --ink-soft:#6E4651;
+    --rose:#B7415A;
+    --rose-deep:#8E2E47;
+    --terra:#D08A5A;
+    --gold:#C29A4B;
+    --blush:#F3DAD4;
+    --line:rgba(142,46,71,.16);
+    --shadow:0 22px 50px -28px rgba(67,35,47,.45);
+    --display:"Cormorant Garamond",Georgia,serif;
+    --body:"EB Garamond",Georgia,serif;
+    --script:"Pinyon Script",cursive;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:19px;
+    line-height:1.72;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important;transition:none !important;}
+  }
+
+  /* ---------- shared ---------- */
+  .wrap{max-width:760px;margin:0 auto;padding:0 26px;}
+  .eyebrow{
+    font-family:var(--display);
+    text-transform:uppercase;
+    letter-spacing:.42em;
+    font-size:.72rem;
+    font-weight:600;
+    color:var(--rose);
+    display:inline-block;
+  }
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  section{position:relative;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 24px;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 80% at 50% 8%, #FBE6D8 0%, rgba(251,230,216,0) 55%),
+      radial-gradient(130% 90% at 80% 100%, #E9B7C0 0%, rgba(233,183,192,0) 60%),
+      linear-gradient(180deg,#F8DFCF 0%,#F3CDC9 42%,#FBF5EE 100%);
+  }
+  .hero__petals{position:absolute;inset:0;pointer-events:none;z-index:1;}
+  .petal{
+    position:absolute;top:-8%;
+    width:14px;height:14px;
+    background:linear-gradient(160deg,#E58AA0,#C25B6E);
+    border-radius:80% 0 80% 0;
+    opacity:.55;
+    animation:fall linear infinite;
+  }
+  @keyframes fall{
+    0%{transform:translateY(-10vh) rotate(0deg);opacity:0;}
+    12%{opacity:.6;}
+    100%{transform:translateY(112vh) rotate(360deg);opacity:0;}
+  }
+  .hero__inner{position:relative;z-index:2;max-width:640px;}
+  .hero .eyebrow{color:var(--rose-deep);}
+  .hero__name{
+    font-family:var(--script);
+    font-size:clamp(5.4rem,22vw,10rem);
+    line-height:.9;
+    color:var(--rose-deep);
+    margin:.18em 0 .12em;
+    text-shadow:0 14px 30px rgba(142,46,71,.22);
+  }
+  .hero__sub{
+    font-family:var(--display);
+    font-weight:300;
+    font-style:italic;
+    font-size:clamp(1.4rem,5vw,2rem);
+    color:var(--ink);
+    margin:0 auto;
+    max-width:30ch;
+  }
+  .hero__scroll{
+    position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+    z-index:2;font-family:var(--display);letter-spacing:.32em;
+    text-transform:uppercase;font-size:.66rem;color:var(--rose-deep);
+    display:flex;flex-direction:column;align-items:center;gap:9px;opacity:.85;
+  }
+  .hero__scroll span:last-child{font-size:1.2rem;animation:bob 2.4s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(7px);}}
+
+  /* ---------- section heading ---------- */
+  .chapter{padding:96px 0 72px;}
+  .chapter__head{text-align:center;margin-bottom:46px;}
+  .chapter__title{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(2.3rem,7vw,3.4rem);
+    line-height:1.05;
+    margin:.18em 0 0;
+    color:var(--ink);
+  }
+  .ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;color:var(--rose);}
+  .ornament::before,.ornament::after{content:"";height:1px;width:54px;background:linear-gradient(90deg,transparent,var(--rose));}
+  .ornament::after{background:linear-gradient(90deg,var(--rose),transparent);}
+  .ornament span{font-size:1rem;}
+
+  /* ---------- letter ---------- */
+  .letter{background:var(--cream-2);}
+  .letter__paper{
+    background:#fffaf4;
+    border:1px solid var(--line);
+    border-radius:6px;
+    box-shadow:var(--shadow);
+    padding:54px clamp(26px,6vw,58px);
+    position:relative;
+  }
+  .letter__paper::before{
+    content:"";position:absolute;left:0;top:26px;bottom:26px;width:3px;
+    background:linear-gradient(180deg,var(--rose),var(--terra));border-radius:3px;
+  }
+  .letter__open{font-family:var(--display);font-style:italic;font-size:1.5rem;color:var(--rose-deep);margin:0 0 .4em;}
+  .letter p{margin:0 0 1.15em;color:var(--ink);}
+  .letter p:first-of-type::first-letter{
+    font-family:var(--display);font-weight:500;float:left;
+    font-size:3.6rem;line-height:.74;padding:8px 12px 0 0;color:var(--rose);
+  }
+  .letter__sign{margin-top:32px;text-align:right;}
+  .letter__sign .by{font-family:var(--script);font-size:2.4rem;color:var(--rose-deep);line-height:1;}
+  .letter__sign .small{display:block;font-family:var(--display);letter-spacing:.2em;text-transform:uppercase;font-size:.66rem;color:var(--ink-soft);margin-top:6px;}
+
+  /* ---------- timeline ---------- */
+  .timeline{position:relative;margin-top:8px;}
+  .timeline::before{
+    content:"";position:absolute;left:18px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--blush),var(--rose),var(--terra));
+  }
+  .tl{position:relative;padding:0 0 40px 56px;}
+  .tl:last-child{padding-bottom:0;}
+  .tl__dot{
+    position:absolute;left:9px;top:4px;width:20px;height:20px;border-radius:50%;
+    background:var(--cream);border:2px solid var(--rose);
+    display:flex;align-items:center;justify-content:center;font-size:.7rem;
+  }
+  .tl__date{font-family:var(--display);letter-spacing:.16em;text-transform:uppercase;font-size:.72rem;font-weight:600;color:var(--terra);}
+  .tl__title{font-family:var(--display);font-size:1.62rem;font-weight:500;color:var(--ink);margin:.1em 0 .25em;}
+  .tl__text{font-size:1.02rem;color:var(--ink-soft);margin:0;}
+
+  /* ---------- counter ---------- */
+  .counter{background:linear-gradient(180deg,#F3CFC9,#E7B6BF);text-align:center;}
+  .counter .chapter__title,.counter .eyebrow{color:var(--rose-deep);}
+  .counter .ornament{color:var(--rose-deep);}
+  .clock{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin:8px auto 0;max-width:560px;}
+  .unit{background:rgba(255,250,244,.82);border:1px solid rgba(142,46,71,.18);border-radius:14px;padding:16px 8px;min-width:88px;flex:1 1 88px;box-shadow:0 14px 30px -22px rgba(67,35,47,.5);}
+  .unit b{display:block;font-family:var(--display);font-weight:600;font-size:2.4rem;line-height:1;color:var(--rose-deep);font-variant-numeric:tabular-nums;}
+  .unit span{display:block;font-family:var(--display);letter-spacing:.18em;text-transform:uppercase;font-size:.6rem;color:var(--ink-soft);margin-top:8px;}
+  .counter__note{font-family:var(--display);font-style:italic;font-size:1.25rem;color:var(--ink);margin-top:30px;}
+
+  /* ---------- gallery (línea de tiempo de fotos) ---------- */
+  .gallery{background:var(--cream-2);}
+  .memtl{position:relative;max-width:520px;margin:0 auto;}
+  .memtl::before{
+    content:"";position:absolute;left:18px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--blush),var(--rose),var(--terra));
+  }
+  .mem{position:relative;padding:0 0 50px 52px;}
+  .mem:last-child{padding-bottom:0;}
+  .mem__dot{
+    position:absolute;left:9px;top:4px;width:20px;height:20px;border-radius:50%;
+    background:var(--cream);border:2px solid var(--rose);
+    display:flex;align-items:center;justify-content:center;font-size:.66rem;z-index:2;
+  }
+  .mem__date{font-family:var(--display);letter-spacing:.16em;text-transform:uppercase;font-size:.74rem;font-weight:600;color:var(--terra);margin-bottom:12px;}
+  .mem__photo{
+    position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;
+    background:linear-gradient(160deg,#F4DAD4,#E8BFC6);
+    box-shadow:var(--shadow);cursor:pointer;border:1px solid var(--line);
+    transition:transform .5s ease;
+  }
+  .mem__photo:hover{transform:translateY(-5px) rotate(-.5deg);}
+  .mem__photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .mem__ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--rose-deep);}
+  .mem__ph .h{font-size:1.9rem;margin-bottom:6px;}
+  .mem__ph .t{font-family:var(--display);font-style:italic;font-size:1rem;line-height:1.3;color:var(--ink-soft);}
+  .mem__cap{font-family:var(--display);font-style:italic;font-size:1.08rem;color:var(--ink);margin-top:14px;line-height:1.4;}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;background:rgba(40,18,26,.92);display:none;align-items:center;justify-content:center;z-index:60;padding:24px;}
+  .lb.on{display:flex;}
+  .lb img{max-width:100%;max-height:84vh;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.5);}
+  .lb__x{position:absolute;top:20px;right:24px;color:#fff;font-size:2rem;cursor:pointer;font-family:var(--display);line-height:1;}
+  .lb__cap{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#fbe9e0;font-family:var(--display);font-style:italic;font-size:1.1rem;padding:0 20px;}
+
+  /* ---------- poems ---------- */
+  .poems{background:var(--cream);}
+  .poem-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:34px;}
+  .poem-nav button{
+    font-family:var(--display);font-size:.82rem;letter-spacing:.06em;
+    border:1px solid var(--line);background:transparent;color:var(--ink-soft);
+    padding:8px 15px;border-radius:30px;cursor:pointer;transition:all .3s ease;
+  }
+  .poem-nav button.active{background:var(--rose);color:#fff;border-color:var(--rose);box-shadow:0 10px 22px -12px var(--rose);}
+  .poem{display:none;text-align:center;animation:soft .8s ease;}
+  .poem.show{display:block;}
+  @keyframes soft{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .poem h3{font-family:var(--display);font-weight:500;font-style:italic;font-size:2rem;color:var(--rose-deep);margin:0 0 22px;}
+  .poem p{font-family:var(--display);font-size:1.28rem;line-height:1.7;color:var(--ink);white-space:pre-line;margin:0;}
+
+  /* ---------- finale ---------- */
+  .finale{
+    text-align:center;padding:120px 24px 110px;position:relative;overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,#F6D9CF,#EBB9C1 60%,#E3A6B4 100%);
+  }
+  .finale .eyebrow{color:var(--rose-deep);}
+  .finale__line{font-family:var(--display);font-weight:300;font-style:italic;font-size:clamp(1.6rem,6vw,2.5rem);color:var(--ink);max-width:24ch;margin:18px auto 30px;line-height:1.3;}
+  .finale__love{font-family:var(--script);font-size:clamp(3.4rem,15vw,6rem);color:var(--rose-deep);line-height:1;}
+  .finale__by{font-family:var(--display);letter-spacing:.28em;text-transform:uppercase;font-size:.7rem;color:var(--ink-soft);margin-top:26px;}
+  .heart-pulse{font-size:1.6rem;animation:beat 1.6s ease-in-out infinite;display:inline-block;}
+  @keyframes beat{0%,100%{transform:scale(1);}14%{transform:scale(1.25);}28%{transform:scale(1);}42%{transform:scale(1.2);}}
+
+  footer{text-align:center;padding:34px 20px 46px;font-family:var(--display);font-size:.8rem;letter-spacing:.06em;color:var(--ink-soft);background:var(--cream);}
+</style>
+</head>
+<body>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero">
+  <div class="hero__petals" id="petals" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <span class="eyebrow">Para ti, mi amor</span>
+    <h1 class="hero__name">Tatis</h1>
+    <p class="hero__sub">Llegaste como llegan los amaneceres: sin hacer ruido, pero iluminándolo todo.</p>
+  </div>
+  <div class="hero__scroll"><span>Nuestra historia</span><span>↓</span></div>
+</header>
+
+<!-- ===================== CARTA ===================== -->
+<section class="chapter letter">
+  <div class="wrap">
+    <div class="chapter__head reveal">
+      <span class="eyebrow">Una carta para ti</span>
+      <h2 class="chapter__title">Mi amada Tatis</h2>
+      <div class="ornament"><span>❦</span></div>
+    </div>
+    <article class="letter__paper reveal">
+      <p>A veces me pregunto cómo agradecerle a la vida por haberte puesto en mi camino. Y mientras más lo pienso, más entiendo que hay personas que llegan para cambiarlo todo, para darle un nuevo significado a los días, para convertir momentos ordinarios en recuerdos que uno guarda para siempre. Tú eres esa persona para mí.</p>
+      <p>Desde que llegaste a mi vida, has llenado espacios que ni siquiera sabía que estaban vacíos. Has sido calma en medio de mis tormentas, alegría en mis días difíciles y compañía en los momentos en que más la he necesitado. Me has enseñado que el amor no solo se encuentra en los grandes gestos, sino también en los detalles más pequeños: en una llamada para saber cómo estoy, en un mensaje inesperado, en una mirada llena de cariño, en tu forma tan única de hacerme sentir amado.</p>
+      <p>Cuando miro nuestras fotos, no veo solamente imágenes. Veo historias. Veo momentos que jamás quiero olvidar. Veo a la mujer que me hace sonreír sin darme cuenta. Veo a la persona con la que puedo hablar durante horas y sentir que el tiempo nunca es suficiente. Veo a quien se convirtió en mi lugar favorito.</p>
+      <p>Y es que no te amo solamente por lo hermosa que eres, sino por todo lo que eres cuando nadie te ve. Amo tu nobleza, tu sensibilidad, tu manera de preocuparte por quienes amas. Amo tu fuerza cuando la vida se pone difícil y amo incluso tus miedos, porque me recuerdan que detrás de esa mujer increíble existe un corazón inmenso que siente profundamente.</p>
+      <p>Gracias por elegirme cada día. Gracias por escucharme, por apoyarme, por creer en mí incluso cuando yo mismo dudo. Gracias por celebrar mis victorias como si fueran tuyas y por tomar mi mano cuando las cosas no salen como espero.</p>
+      <p>Si alguna vez me preguntan qué es el amor, yo no hablaré de teorías ni de definiciones. Hablaré de ti. De tus ojos. De tu sonrisa. De la paz que siento cuando estás conmigo. De la forma en que pronuncias mi nombre. De cómo logras que el mundo parezca un lugar más bonito simplemente porque existes.</p>
+      <p>Quiero que nunca olvides algo, amor mío: eres suficiente. Más que suficiente. Eres una mujer extraordinaria. Una mujer fuerte, inteligente, valiente y hermosa. Y aunque la vida tenga días difíciles, jamás tendrás que enfrentarlos sola mientras yo pueda caminar a tu lado.</p>
+      <p>No sé qué nos depare el futuro, pero sí sé una cosa: si la vida me permitiera elegir una y otra vez, volvería a buscarte. Volvería a enamorarme de ti. Volvería a tomar tu mano. Volvería a elegirte.</p>
+      <p>Porque entre todas las casualidades del mundo, tú te convertiste en mi favorita.</p>
+      <div class="letter__sign">
+        <span class="by">Te amo, Tatis</span>
+        <span class="small">Hoy, mañana y en cada versión de mí que exista — Neider</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== HISTORIA ===================== -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="chapter__head reveal">
+      <span class="eyebrow">Cómo empezó todo</span>
+      <h2 class="chapter__title">Nuestra historia</h2>
+      <div class="ornament"><span>✦</span></div>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal">
+        <div class="tl__dot">🔌</div>
+        <div class="tl__date">El comienzo · Alcaldía</div>
+        <h3 class="tl__title">Un cargador olvidado</h3>
+        <p class="tl__text">Tantas veces estuvimos en el mismo lugar sin estar juntos. Hasta que un día dejé un cargador en una oficina de la alcaldía… y sin saberlo, dejé también el comienzo de todo esto.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl__dot">💬</div>
+        <div class="tl__date">1 de octubre, 2025</div>
+        <h3 class="tl__title">El primer “¿cómo estás?”</h3>
+        <p class="tl__text">Empezamos hablando de trabajo, de Excel, de reuniones y entregas. Pero entre tarea y tarea aparecieron las risas y esas ganas de seguir escribiéndonos un rato más, aunque ya no hiciera falta.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl__dot">🤍</div>
+        <div class="tl__date">Finales de 2025</div>
+        <h3 class="tl__title">Estar el uno para el otro</h3>
+        <p class="tl__text">Poco a poco dejamos de hablar solo de pendientes. Los “buenos días” y los “¿ya comiste?” se volvieron costumbre, y sin darme cuenta tú ya eras la persona a la que quería contarle todo.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl__dot">🌱</div>
+        <div class="tl__date">Principios de 2026</div>
+        <h3 class="tl__title">De colegas a cómplices</h3>
+        <p class="tl__text">Primero amigos, después “ami-novios”, como decíamos entre risas. Cada llamada de buenas noches y cada mensaje de buenos días fueron construyendo, sin prisa, algo enorme.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl__dot">☕</div>
+        <div class="tl__date">Marzo 2026</div>
+        <h3 class="tl__title">Nuestras primeras salidas</h3>
+        <p class="tl__text">Un almuerzo, una vuelta, un rato robado a la rutina. Bastaba verte un par de veces por semana para que esos días se volvieran mis favoritos.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl__dot">💋</div>
+        <div class="tl__date">11 de abril, 2026</div>
+        <h3 class="tl__title">Nuestro primer beso</h3>
+        <p class="tl__text">Un instante que atesoraré siempre. Tan nuestro que al día siguiente lo contabas en casa con esa sonrisa que me cambia los días enteros.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl__dot">💍</div>
+        <div class="tl__date">20 de abril, 2026</div>
+        <h3 class="tl__title">Quería pedírtelo bonito</h3>
+        <p class="tl__text">Pude haberte dicho “¿quieres ser mi novia?” por un mensaje a las 3 de la mañana. Pero tú merecías algo lindo, algo especial, algo que valiera la pena recordar. Así que decidí esperar y hacerlo bien.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl__dot">🌅</div>
+        <div class="tl__date">17 de mayo, 2026</div>
+        <h3 class="tl__title">Nuestras primeras fotos juntos</h3>
+        <p class="tl__text">Una salida de verdad, de las que no querías que terminaran. La primera de muchas tardes que ahora guardo en imágenes para no olvidarlas nunca.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl__dot">❤️</div>
+        <div class="tl__date">Mayo, 2026</div>
+        <h3 class="tl__title">Por fin, novios</h3>
+        <p class="tl__text">“¿Quieres ser mi novia, acompañarme y crecer juntos?”. Y desde ese sí te tengo a ti: mi novia, mi compañera, mi refugio y uno de los motivos más bonitos por los que agradezco cada amanecer.</p>
+      </div>
+      <div class="tl reveal">
+        <div class="tl__dot">✨</div>
+        <div class="tl__date">Hoy</div>
+        <h3 class="tl__title">Y apenas comienza</h3>
+        <p class="tl__text">Todo lo que escribí aquí es solo el primer capítulo. Lo demás lo vamos a escribir juntos, de la mano, una historia a la vez.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTADOR ===================== -->
+<section class="chapter counter">
+  <div class="wrap">
+    <div class="chapter__head reveal">
+      <span class="eyebrow">El tiempo más valioso</span>
+      <h2 class="chapter__title">Tiempo juntos</h2>
+      <div class="ornament"><span>⏳</span></div>
+    </div>
+    <div class="clock reveal" id="clock" aria-live="polite">
+      <div class="unit"><b id="d-y">0</b><span>Años</span></div>
+      <div class="unit"><b id="d-mo">0</b><span>Meses</span></div>
+      <div class="unit"><b id="d-d">0</b><span>Días</span></div>
+      <div class="unit"><b id="d-h">0</b><span>Horas</span></div>
+      <div class="unit"><b id="d-mi">0</b><span>Minutos</span></div>
+      <div class="unit"><b id="d-s">0</b><span>Segundos</span></div>
+    </div>
+    <p class="counter__note reveal">…y cada segundo contigo se convierte en algo que jamás quisiera perder.</p>
+  </div>
+</section>
+
+<!-- ===================== GALERÍA ===================== -->
+<section class="chapter gallery">
+  <div class="wrap">
+    <div class="chapter__head reveal">
+      <span class="eyebrow">Lo que no quiero olvidar</span>
+      <h2 class="chapter__title">Nuestros recuerdos</h2>
+      <div class="ornament"><span>❀</span></div>
+    </div>
+    <div class="memtl reveal" id="memtl"></div>
+  </div>
+</section>
+
+<!-- lightbox -->
+<div class="lb" id="lb">
+  <span class="lb__x" id="lbx">✕</span>
+  <img id="lbimg" alt="Recuerdo" />
+  <div class="lb__cap" id="lbcap"></div>
+</div>
+
+<!-- ===================== POEMAS ===================== -->
+<section class="chapter poems">
+  <div class="wrap">
+    <div class="chapter__head reveal">
+      <span class="eyebrow">Escrito para ti</span>
+      <h2 class="chapter__title">Seis poemas</h2>
+      <div class="ornament"><span>✒</span></div>
+    </div>
+    <div class="poem-nav reveal" id="poemNav"></div>
+    <div id="poemBox" class="reveal"></div>
+  </div>
+</section>
+
+<!-- ===================== FINAL ===================== -->
+<section class="finale">
+  <span class="eyebrow">Mi elección favorita</span>
+  <p class="finale__line">Entre todas las personas que existen en el mundo, tú sigues siendo mi elección favorita.</p>
+  <div class="finale__love">Te amo</div>
+  <div class="finale__by">Tuyo, siempre — Neider <span class="heart-pulse">❤️</span></div>
+</section>
+
+<footer>Hecho con amor, solo para ti 🌹</footer>
+
+<script>
+/* ============================================================
+   PERSONALIZA AQUÍ
+   ------------------------------------------------------------
+   1) FECHA DEL CONTADOR: el día desde el que cuenta el "tiempo
+      juntos". Por defecto: 1 de octubre de 2025 (cuando todo
+      empezó). Cámbialo si prefieres otra fecha (ej. el primer
+      beso: 2026-04-11, o el día que fueron novios).
+   2) FOTOS (línea de tiempo de recuerdos): se cargan desde tu
+      carpeta de Google Drive. Cada recuerdo usa el "id" del
+      archivo en Drive. Para que se vean para Tatis, la carpeta
+      debe estar compartida como "Cualquier persona con el
+      enlace · Lector". Puedes reordenar, quitar o agregar
+      recuerdos editando la lista; pon el "id" del archivo, su
+      fecha y un texto. (También puedes usar src:"fotos/foto.jpg"
+      en lugar de id, si prefieres archivos locales.)
+   ============================================================ */
+const FECHA_INICIO = "2025-10-01T14:12:00";
+
+const RECUERDOS = [
+  { id:"1AO8XHl8Qtl4b6ux_W4wtxX1nmk-p744Y", fecha:"17 de mayo, 2026", cap:"Nuestra primera salida" },
+  { id:"1VA43CYEVQDcnZh1R33i8r2HUsPuGVq99", fecha:"17 de mayo, 2026", cap:"Esa tarde contigo" },
+  { id:"17xQtuvnOF0iYzShuQupz3r4z2vDAWfiM", fecha:"18 de mayo, 2026", cap:"Sin querer que terminara" },
+  { id:"1sfNGa7QJTlSDja2aibFln065pw_ZHz4p", fecha:"23 de mayo, 2026", cap:"Otra vez juntos" },
+  { id:"1gIGg_jI5qUh6eZdd38HwrhoJMX9GX9vs", fecha:"23 de mayo, 2026", cap:"Tú y yo" },
+  { id:"1OEGp0W8YbU1sCehBrowbGreR712jQkeV", fecha:"24 de mayo, 2026", cap:"Riendo contigo" },
+  { id:"1Ln3p3xiGY9bs0iEBODUe04qTK-_qq5oR", fecha:"24 de mayo, 2026", cap:"Un día perfecto" },
+  { id:"1hNmEQNkugLzHMLwiovV_6nv3canWTa9s", fecha:"25 de mayo, 2026", cap:"Mi persona favorita" },
+  { id:"1lonMLefBlbzak_OcC8Xz4Sy4VG_E4b29", fecha:"26 de mayo, 2026", cap:"Cada momento cuenta" },
+  { id:"17mV4pKU0h78fcjvfp7J2dVixZE20_syT", fecha:"26 de mayo, 2026", cap:"Contigo todo es mejor" },
+  { id:"1cTZXVRsAiJ6qMWSXpGlSGCdTsc1nYfdh", fecha:"28 de mayo, 2026", cap:"Nuestros días" },
+  { id:"1fHCY2mPV51BXvzc-urws_82foMwlPS31", fecha:"28 de mayo, 2026", cap:"Juntos" },
+  { id:"1LXb9Qr0v7QqXV0i9Oupa64ATdP1X5eck", fecha:"30 de mayo, 2026", cap:"Celebrando lo nuestro" },
+  { id:"1kGnUI3XvpWY3E27d7YPth8PWETLnMDwB", fecha:"30 de mayo, 2026", cap:"Y los que faltan…" }
+];
+
+// Construye la URL de la imagen desde su id de Drive (o usa src local).
+function fotoURL(r,size){ return r.src ? r.src : "https://lh3.googleusercontent.com/d/"+r.id+"=w"+size; }
+
+const POEMAS = [
+  { t:"El día que llegaste", x:`No recuerdo el instante exacto en que comenzaste a cambiar mi vida,
+porque las cosas más importantes no suelen anunciar su llegada.
+Simplemente apareciste, y poco a poco te volviste parte de mis días.
+
+Llegaste como llegan los amaneceres:
+sin hacer ruido, pero iluminándolo todo.
+
+Y cuando quise darme cuenta, ya estabas en todos mis planes.
+
+Porque hay personas que pasan por nuestra vida
+y hay otras que se convierten en hogar.
+
+Y tú, mi amor, te convertiste en el lugar
+al que siempre quiero regresar.` },
+  { t:"Tus ojos", x:`He visto cielos pintados por el atardecer,
+he visto montañas tocar las nubes
+y ciudades enteras iluminadas durante la noche.
+
+Pero jamás he encontrado algo tan hermoso
+como la forma en que tus ojos me miran.
+
+Porque tus ojos no son solamente bonitos.
+Tus ojos cuentan historias.
+
+Y cada vez que me miras, siento que el mundo baja la velocidad.
+Solo existiéramos tú y yo.
+
+Porque allí encontré algo que busqué durante mucho tiempo:
+
+Paz.` },
+  { t:"Tu sonrisa", x:`Hay personas que tienen una sonrisa bonita.
+
+Y luego estás tú.
+
+Porque tu sonrisa no solamente se ve.
+Tu sonrisa se siente.
+
+No sabes cuántas veces he llegado cansado, preocupado o agotado,
+y bastó una fotografía tuya o una videollamada
+para recordarme que la vida sigue siendo hermosa.
+
+Y si algún día me preguntan cuál es mi lugar favorito del mundo,
+probablemente responderé algo extraño:
+
+"Justo ahí, donde empieza la sonrisa de Tatis."` },
+  { t:"Nuestro tiempo", x:`Dicen que el tiempo es lo más valioso que tenemos.
+Y ahora entiendo por qué.
+
+Porque cada minuto que comparto contigo
+se convierte en algo que jamás quisiera perder.
+
+He aprendido que el amor no siempre vive en los grandes momentos.
+A veces vive en las cosas pequeñas.
+
+En las llamadas de buenas noches.
+En los mensajes de buenos días.
+En los abrazos que duran un poco más de lo normal.
+
+Esos momentos sencillos
+fueron los que construyeron la felicidad más grande de mi vida.` },
+  { t:"Gracias por existir", x:`Gracias por aparecer cuando menos lo esperaba.
+Gracias por creer en mí incluso cuando yo mismo dudo.
+Gracias por celebrar mis triunfos como si fueran tuyos.
+Gracias por tus abrazos, por tu paciencia, por tu ternura.
+
+Porque no todos tienen la fortuna
+de encontrar a alguien que los quiera de verdad.
+
+Y yo tuve la inmensa bendición de encontrarte a ti.
+
+Si algún día la vida me preguntara qué deseo conservar para siempre,
+no pediría riquezas ni éxitos.
+Pediría seguir teniendo tu mano junto a la mía.` },
+  { t:"Mi elección", x:`Si pudiera volver atrás y comenzar de nuevo,
+volvería a elegir el mismo camino.
+Porque al final de ese camino apareces tú.
+
+Te elegiría en los días fáciles y en los difíciles.
+Te elegiría en los momentos de risa
+y en aquellos donde solo necesitemos abrazarnos.
+
+Porque no te amo únicamente por quien eres hoy.
+Te amo por la mujer que has sido,
+por la mujer que eres
+y por la mujer extraordinaria que aún estás destinada a convertirte.
+
+Y si la vida me regalara mil universos diferentes para elegir,
+en cada uno de ellos volvería a buscarte.
+Volvería a tomar tu mano.
+Volvería a llamarte amor.` }
+];
+
+/* ---------- petals ---------- */
+(function(){
+  const reduce = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(reduce) return;
+  const box = document.getElementById("petals");
+  for(let i=0;i<16;i++){
+    const p=document.createElement("div");
+    p.className="petal";
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(7+Math.random()*7)+"s";
+    p.style.animationDelay=(-Math.random()*10)+"s";
+    const s=.6+Math.random()*1.1;
+    p.style.transform=`scale(${s})`;
+    p.style.opacity=(.35+Math.random()*.35).toFixed(2);
+    box.appendChild(p);
+  }
+})();
+
+/* ---------- reveal on scroll ---------- */
+(function(){
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+  },{threshold:.04});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+})();
+
+/* ---------- counter ---------- */
+(function(){
+  const start=new Date(FECHA_INICIO);
+  const $=id=>document.getElementById(id);
+  function tick(){
+    const now=new Date();
+    let y=now.getFullYear()-start.getFullYear();
+    let mo=now.getMonth()-start.getMonth();
+    let d=now.getDate()-start.getDate();
+    let h=now.getHours()-start.getHours();
+    let mi=now.getMinutes()-start.getMinutes();
+    let s=now.getSeconds()-start.getSeconds();
+    if(s<0){s+=60;mi--;}
+    if(mi<0){mi+=60;h--;}
+    if(h<0){h+=24;d--;}
+    if(d<0){ const pm=new Date(now.getFullYear(),now.getMonth(),0).getDate(); d+=pm; mo--; }
+    if(mo<0){mo+=12;y--;}
+    $("d-y").textContent=y;
+    $("d-mo").textContent=mo;
+    $("d-d").textContent=d;
+    $("d-h").textContent=String(h).padStart(2,"0");
+    $("d-mi").textContent=String(mi).padStart(2,"0");
+    $("d-s").textContent=String(s).padStart(2,"0");
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ---------- recuerdos: línea de tiempo de fotos ---------- */
+(function(){
+  const tl=document.getElementById("memtl");
+  const lb=document.getElementById("lb"), lbimg=document.getElementById("lbimg"), lbcap=document.getElementById("lbcap");
+  RECUERDOS.forEach(r=>{
+    const item=document.createElement("div");
+    item.className="mem";
+    item.innerHTML=`<div class="mem__dot">📷</div><div class="mem__date">${r.fecha||""}</div>`;
+    const photo=document.createElement("div");
+    photo.className="mem__photo";
+    const img=new Image();
+    img.alt=r.cap;
+    img.referrerPolicy="no-referrer";
+    img.onload=()=>{
+      photo.innerHTML=""; photo.appendChild(img);
+      photo.addEventListener("click",()=>{
+        lbimg.src=fotoURL(r,1600);
+        lbcap.textContent=(r.fecha? r.fecha+" — ":"")+r.cap;
+        lb.classList.add("on");
+      });
+    };
+    img.onerror=()=>{ photo.innerHTML=`<div class="mem__ph"><div class="h">❀</div><div class="t">${r.cap}</div></div>`; };
+    img.src=fotoURL(r,1200);
+    item.appendChild(photo);
+    const cap=document.createElement("div"); cap.className="mem__cap"; cap.textContent=r.cap;
+    item.appendChild(cap);
+    tl.appendChild(item);
+  });
+  function close(){ lb.classList.remove("on"); }
+  document.getElementById("lbx").addEventListener("click",close);
+  lb.addEventListener("click",e=>{ if(e.target===lb) close(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+})();
+
+/* ---------- poems ---------- */
+(function(){
+  const nav=document.getElementById("poemNav"), box=document.getElementById("poemBox");
+  POEMAS.forEach((p,i)=>{
+    const b=document.createElement("button");
+    b.textContent=p.t; b.className=i===0?"active":"";
+    b.addEventListener("click",()=>show(i));
+    nav.appendChild(b);
+    const el=document.createElement("article");
+    el.className="poem"+(i===0?" show":"");
+    el.innerHTML=`<h3>${p.t}</h3><p>${p.x}</p>`;
+    box.appendChild(el);
+  });
+  function show(i){
+    [...nav.children].forEach((b,j)=>b.classList.toggle("active",j===i));
+    [...box.children].forEach((el,j)=>el.classList.toggle("show",j===i));
+  }
+})();
+</script>
+</body>
+</html>
